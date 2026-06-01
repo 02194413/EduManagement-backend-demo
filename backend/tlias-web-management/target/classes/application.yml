@@ -1,0 +1,36 @@
+
+server:
+  port: 8090
+spring:
+    application:
+        name: tlias-web-management
+    #配置数据库连接信息
+    datasource:
+        url: jdbc:mysql://localhost:3306/tlias
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        username: root
+        password: 123456
+    servlet:
+      multipart:
+        #最大单个文件
+        max-file-size: 10MB
+        #最大请求大小
+        max-request-size: 100MB
+
+#mybatis相关配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #驼峰命名开关
+    map-underscore-to-camel-case: true
+#事务管理日志级别
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#阿里云OSS
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: lzp-java-ai
+    region: cn-beijing
